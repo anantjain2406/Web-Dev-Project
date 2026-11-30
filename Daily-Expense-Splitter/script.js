@@ -252,7 +252,7 @@ function startEdit(id) {
 
 function deleteExpense(id) {
   const group = activeGroup();
-  if (!group || !confirm("Delete this expense?")) return;
+ if (!group) return;
 
   group.expenses = group.expenses.filter(expense => expense.id !== id);
   if (editingId === id) resetForm();
